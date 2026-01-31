@@ -1,0 +1,40 @@
+# Archivos de entorno con credenciales
+.env
+
+# Virtual environments
+.venv/
+.venv312/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Logs
+logs/
+*.log
+
+# APM Data
+apminsightdata/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Backups
+BK/
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Archivos temporales
+*.tmp
+*.bak
+*.old

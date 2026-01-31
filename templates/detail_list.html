@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="m-0">Detalles de Orden</h2>
+  <a class="btn btn-primary" href="{{ url_for('create_detail') }}">Nuevo detalle</a>
+</div>
+
+<form class="row g-2 mb-3" method="get" action="{{ url_for('list_details') }}">
+  <div class="col-md-3">
+    <input type="text" name="sales_order_id" value="{{ q.sales_order_id }}" class="form-control" placeholder="SalesOrderID">
+  </div>
+  <div class="col-md-3">
+    <input type="text" name="product_id" value="{{ q.product_id }}" class="form-control" placeholder="ProductID">
+  </div>
+  <div class="col-md-3">
+    <input type="text" name="carrier_tracking" value="{{ q.carrier_tracking }}" class="form-control" placeholder="Carrier Tracking">
+  </div>
+  <div class="col-md-2">
+    <select name="per_page" class="form-select">
+      {% for n in [10,25,50,100] %}
+        <option value="{{n}}" {% if per_page==n %}selected{% endif %}>{{n}} / pág</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-1">
+    <button class="btn btn-outline-secondary w-100" type="submit">Buscar</button>
+  </div>
+</form>
+
+<div class="table-responsive">
+<table class="table table-sm table-striped align-middle">
+  <thead>
+    <tr>
+      <th>SalesOrderID</th>
+      <th>DetailID</th>
+      <th>ProductID</th>
+      <th>Producto</th>
+      <th>Tracking</th>
+      <th>Qty</th>
+      <th>UnitPrice</th>
+      <th>Desc.</th>
+      <th>LineTotal</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td>{{ r.SalesOrderID }}</td>
+      <td>{{ r.SalesOrderDetailID }}</td>
+      <td>{{ r.ProductID }}</td>
+      <td>{{ r.ProductName }}</td>
+      <td>{{ r.CarrierTrackingNumber or '' }}</td>
+      <td>{{ r.OrderQty }}</td>
+      <td>{{ "%.2f"|format(r.UnitPrice) }}</td>
+      <td>{{ "%.2f"|format(r.UnitPriceDiscount) }}</td>
+      <td>{{ "%.2f"|format(r.LineTotal) }}</td>
+      <td class="text-end">
+        <a class="btn btn-sm btn-outline-primary"
+           href="{{ url_for('edit_detail', sales_order_id=r.SalesOrderID, sales_order_detail_id=r.SalesOrderDetailID) }}">Editar</a>
+        <form class="d-inline" method="post"
+              action="{{ url_for('delete_detail', sales_order_id=r.SalesOrderID, sales_order_detail_id=r.SalesOrderDetailID) }}"
+              onsubmit="return confirm('¿Eliminar este detalle?');">
+          <button class="btn btn-sm btn-outline-danger" type="submit">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<nav>
+  <ul class="pagination">
+    <li class="page-item {% if page<=1 %}disabled{% endif %}">
+      <a class="page-link" href="{{ url_for('list_details', page=page-1, per_page=per_page, **q) }}">Anterior</a>
+    </li>
+    <li class="page-item disabled">
+      <span class="page-link">Página {{ page }} / {{ total_pages }} ({{ total }} registros)</span>
+    </li>
+    <li class="page-item {% if page>=total_pages %}disabled{% endif %}">
+      <a class="page-link" href="{{ url_for('list_details', page=page+1, per_page=per_page, **q) }}">Siguiente</a>
+    </li>
+  </ul>
+</nav>
+{% endblock %}

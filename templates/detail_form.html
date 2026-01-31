@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-3">{{ 'Crear detalle' if mode=='create' else 'Editar detalle' }}</h2>
+
+<form method="post" class="row g-3">
+  {% if mode=='create' %}
+  <div class="col-md-4">
+    <label class="form-label">SalesOrderID</label>
+    <input name="SalesOrderID" type="number" class="form-control" required>
+  </div>
+  {% else %}
+  <div class="col-md-4">
+    <label class="form-label">SalesOrderID</label>
+    <input type="number" class="form-control" value="{{ row.SalesOrderID }}" disabled>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">SalesOrderDetailID</label>
+    <input type="number" class="form-control" value="{{ row.SalesOrderDetailID }}" disabled>
+  </div>
+  {% endif %}
+
+  <div class="col-md-4">
+    <label class="form-label">ProductID</label>
+    <input name="ProductID" type="number" class="form-control" required
+           value="{{ row.ProductID if row else '' }}">
+  </div>
+
+  <div class="col-md-4">
+    <label class="form-label">Carrier Tracking</label>
+    <input name="CarrierTrackingNumber" type="text" class="form-control"
+           value="{{ row.CarrierTrackingNumber if row else '' }}">
+  </div>
+
+  <div class="col-md-3">
+    <label class="form-label">OrderQty</label>
+    <input name="OrderQty" type="number" min="1" class="form-control" required
+           value="{{ row.OrderQty if row else 1 }}">
+  </div>
+
+  <div class="col-md-3">
+    <label class="form-label">UnitPrice</label>
+    <input name="UnitPrice" type="number" step="0.01" min="0" class="form-control" required
+           value="{{ row.UnitPrice if row else 0 }}">
+  </div>
+
+  <div class="col-md-3">
+    <label class="form-label">UnitPriceDiscount</label>
+    <input name="UnitPriceDiscount" type="number" step="0.01" min="0" class="form-control"
+           value="{{ row.UnitPriceDiscount if row else 0 }}">
+  </div>
+
+  <div class="col-12 d-flex gap-2">
+    <button class="btn btn-primary" type="submit">{{ 'Crear' if mode=='create' else 'Guardar' }}</button>
+    <a class="btn btn-secondary" href="{{ url_for('list_details') }}">Volver</a>
+    {% if mode=='edit' %}
+    <form method="post" action="{{ url_for('delete_detail', sales_order_id=row.SalesOrderID, sales_order_detail_id=row.SalesOrderDetailID) }}"
+          onsubmit="return confirm('¿Eliminar este detalle?');">
+      <button class="btn btn-danger" type="submit">Eliminar</button>
+    </form>
+    {% endif %}
+  </div>
+</form>
+{% endblock %}
